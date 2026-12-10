@@ -198,3 +198,43 @@ class ReadOnly(permissions.BasePermission):
     """
     def has_permission(self, request, view):
         return request.method in permissions.SAFE_METHODS
+
+
+class IsStaffUser(permissions.BasePermission):
+    """
+    Permission class for any authenticated staff user.
+    """
+    def has_permission(self, request, view):
+        return (
+            request.user and
+            request.user.is_authenticated and
+            request.user.is_staff
+        )
+
+
+class IsFacilityStaff(permissions.BasePermission):
+    """
+    Permission class for staff members belonging to specific facilities.
+    Checks if user is staff and has at least one facility assigned.
+    """
+    def has_permission(self, request, view):
+        if not (request.user and request.user.is_authenticated):
+            return False
+        
+        # System admins have access
+        if request.user.has_role('system_admin'):
+            return True
+        
+        # Check if user has any facilities assigned
+        return hasattr(request.user, 'get_facilities') and len(request.user.get_facilities()) > 0
+    
+    def has_object_permission(self, request, view, obj):
+        # System admins have access to all facilities
+        if request.user.has_role('system_admin'):
+            return True
+        
+        # Check if object has a facility attribute and user has access
+        if hasattr(obj, 'facility'):
+            return obj.facility in request.user.get_facilities()
+        
+        return False

@@ -13,18 +13,18 @@ from drf_spectacular.views import (
 from rest_framework_simplejwt.views import TokenRefreshView
 
 from apps.accounts.views import LoginView, LogoutView
-from apps.decision_support.web_views import CDSSDashboardView
+# from apps.decision_support.web_views import CDSSDashboardView  # Temporarily commented - requires ML dependencies
 
 urlpatterns = [
     # Interactive CDSS Web Dashboard
-    path('', CDSSDashboardView.as_view(), name='cdss-home'),
-    path('cdss/', CDSSDashboardView.as_view(), name='cdss-dashboard'),
+    # path('', CDSSDashboardView.as_view(), name='cdss-home'),  # Temporarily commented
+    # path('cdss/', CDSSDashboardView.as_view(), name='cdss-dashboard'),  # Temporarily commented
 
     # Admin
     path('admin/', admin.site.urls),
     
-    # Health Check
-    path('health/', include('health_check.urls')),
+    # Health Check - temporarily commented
+    # path('health/', include('health_check.urls')),
     
     # API Documentation
     path('api/schema/', SpectacularAPIView.as_view(), name='schema'),
@@ -42,7 +42,7 @@ urlpatterns = [
     path('api/v1/patients/', include('apps.patients.urls')),
     path('api/v1/encounters/', include('apps.encounters.urls')),
     path('api/v1/medical-knowledge/', include('apps.medical_knowledge.urls')),
-    path('api/v1/decision-support/', include('apps.decision_support.urls')),
+    # path('api/v1/decision-support/', include('apps.decision_support.urls')),  # Temporarily commented - requires joblib
     path('api/v1/prescriptions/', include('apps.prescriptions.urls')),
     path('api/v1/laboratory/', include('apps.laboratory.urls')),
     path('api/v1/imaging/', include('apps.imaging.urls')),
@@ -57,6 +57,8 @@ urlpatterns = [
     path('api/v1/reports/', include('apps.reports.urls')),
     path('api/v1/data-imports/', include('apps.data_imports.urls')),
     path('api/v1/ml-governance/', include('apps.ml_governance.urls')),
+    path('api/v1/dashboard/', include('apps.dashboard.urls')),  # Executive dashboard
+    path('api/v1/telemedicine/', include('apps.telemedicine.urls')),  # Video consultations
 ]
 
 # Serve media files in development

@@ -10,7 +10,7 @@ from rest_framework_simplejwt.exceptions import TokenError
 from django.utils import timezone
 from django.db import transaction
 
-from .models import User, Role, Permission, UserRole, LoginAttempt
+from .models import User, Role, Permission, RolePermission, UserRole, LoginAttempt
 from .serializers import (
     UserSerializer, UserCreateSerializer, UserUpdateSerializer,
     PasswordChangeSerializer, LoginSerializer, RoleSerializer,
@@ -254,7 +254,7 @@ class RoleViewSet(viewsets.ModelViewSet):
         
         try:
             permission = Permission.objects.get(id=permission_id)
-            role.role_permissions.get_or_create(
+            RolePermission.objects.get_or_create(
                 role=role,
                 permission=permission
             )
