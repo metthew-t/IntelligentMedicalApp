@@ -59,6 +59,7 @@ urlpatterns = [
     path('api/v1/ml-governance/', include('apps.ml_governance.urls')),
     path('api/v1/dashboard/', include('apps.dashboard.urls')),  # Executive dashboard
     path('api/v1/telemedicine/', include('apps.telemedicine.urls')),  # Video consultations
+    path('api/v1/ai-assistant/', include('apps.ai_assistant.urls')),  # AI chatbot and translation
 ]
 
 # Serve media files in development

@@ -64,6 +64,7 @@ INSTALLED_APPS = [
     'apps.ml_data.apps.MlDataConfig',  # ML data collection and training
     'apps.dashboard.apps.DashboardConfig',  # Executive dashboard
     'apps.telemedicine.apps.TelemedicineConfig',  # Video consultations
+    'apps.ai_assistant.apps.AiAssistantConfig',  # AI chatbot and translation
 ]
 
 # Debug toolbar (only if enabled and installed)
@@ -79,6 +80,7 @@ MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
     'corsheaders.middleware.CorsMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
+    'django.middleware.locale.LocaleMiddleware',  # Language detection
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
@@ -193,10 +195,33 @@ PASSWORD_HASHERS = [
 ]
 
 # Internationalization
-LANGUAGE_CODE = 'en-us'
+LANGUAGE_CODE = 'en'
 TIME_ZONE = 'Africa/Addis_Ababa'
 USE_I18N = True
+USE_L10N = True
 USE_TZ = True
+
+# Supported Languages
+LANGUAGES = [
+    ('en', 'English'),
+    ('am', 'አማርኛ (Amharic)'),
+    ('om', 'Afaan Oromoo (Oromo)'),
+    ('ti', 'ትግርኛ (Tigrinya)'),
+    ('ar', 'العربية (Arabic)'),
+    ('so', 'Soomaali (Somali)'),
+]
+
+# Locale paths for translation files
+LOCALE_PATHS = [
+    BASE_DIR / 'locale',
+]
+
+# Default language for fallback
+LANGUAGE_COOKIE_NAME = 'django_language'
+LANGUAGE_COOKIE_AGE = 365 * 24 * 60 * 60  # 1 year
+
+# RTL (Right-to-Left) Languages
+RTL_LANGUAGES = ['ar']
 
 # Static files (CSS, JavaScript, Images)
 STATIC_URL = '/static/'
@@ -407,3 +432,27 @@ HEALTH_CHECK = {
     'DISK_USAGE_MAX': 90,  # percent
     'MEMORY_MIN': 100,  # in MB
 }
+
+
+# Translation & AI Services Configuration
+TRANSLATION_SERVICE = config('TRANSLATION_SERVICE', default='google')  # google, deepl, custom
+GOOGLE_TRANSLATE_API_KEY = config('GOOGLE_TRANSLATE_API_KEY', default='')
+DEEPL_API_KEY = config('DEEPL_API_KEY', default='')
+
+# AI Chatbot Configuration
+OPENAI_API_KEY = config('OPENAI_API_KEY', default='')
+RASA_SERVER_URL = config('RASA_SERVER_URL', default='http://localhost:5005')
+CHATBOT_ENABLED = config('CHATBOT_ENABLED', default=False, cast=bool)
+
+# Voice Recognition Configuration
+GOOGLE_SPEECH_API_KEY = config('GOOGLE_SPEECH_API_KEY', default='')
+VOICE_RECOGNITION_ENABLED = config('VOICE_RECOGNITION_ENABLED', default=False, cast=bool)
+
+# Translation Cache
+TRANSLATION_CACHE_ENABLED = config('TRANSLATION_CACHE_ENABLED', default=True, cast=bool)
+TRANSLATION_CACHE_TTL = config('TRANSLATION_CACHE_TTL', default=86400, cast=int)  # 24 hours
+
+# AI Settings
+AI_RESPONSE_TIMEOUT = config('AI_RESPONSE_TIMEOUT', default=10, cast=int)  # seconds
+AI_MAX_TOKENS = config('AI_MAX_TOKENS', default=500, cast=int)
+AI_TEMPERATURE = config('AI_TEMPERATURE', default=0.7, cast=float)
