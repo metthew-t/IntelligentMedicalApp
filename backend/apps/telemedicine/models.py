@@ -665,15 +665,14 @@ class ConsultationPrescription(BaseModel):
         related_name='prescriptions'
     )
     
-    # Link to main prescription (will be connected when prescriptions app is created)
-    # TODO: Uncomment when prescriptions app exists
-    # prescription = models.ForeignKey(
-    #     'prescriptions.Prescription',
-    #     on_delete=models.SET_NULL,
-    #     null=True,
-    #     blank=True,
-    #     related_name='telemedicine_consultations'
-    # )
+    # Link to main prescription (connected to prescriptions app)
+    prescription = models.ForeignKey(
+        'prescriptions.Prescription',
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name='telemedicine_consultations'
+    )
     
     # Quick prescription details (before full prescription created)
     medication_name = models.CharField(max_length=255)
